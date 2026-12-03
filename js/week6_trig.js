@@ -11,6 +11,7 @@ var interval;
 var player;
 var turret;
 var bullet;
+var canvasTrigger;
 
 canvas = document.getElementById("canvas");
 context = canvas.getContext("2d");
@@ -69,6 +70,13 @@ function animate()
     }
 
     bullet.move();
+
+    //Check if the bullet hits the player
+    if(bullet.hitTestObject(player))
+    {
+        clearInterval(timer);
+        location.reload();
+    }
 
     player.drawTriangle();
     turret.drawTriangle();
